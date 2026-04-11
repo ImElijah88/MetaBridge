@@ -1,0 +1,19 @@
+{
+  "apps": [
+    {
+      "name": "Neural Sentry Demo",
+      "url": "https://neuralsentry-demo.web.app",
+      "icon": "camera"
+    },
+    {
+      "name": "Spatial Chat",
+      "url": "https://spatial-chat-meta.web.app",
+      "icon": "message"
+    },
+    {
+      "name": "Object Scanner",
+      "url": "https://object-scanner-3d.web.app",
+      "icon": "box"
+    }
+  ]
+}

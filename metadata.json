@@ -1,0 +1,5 @@
+{
+  "name": "Meta Wearables Android Wrapper",
+  "description": "A secure Android wrapper for hosted web apps with Meta Wearables (Ray-Ban Meta) integration, featuring a robust JS bridge and multi-layer permission management.",
+  "requestFramePermissions": ["camera", "microphone", "bluetooth"]
+}

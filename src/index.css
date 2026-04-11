@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sun: #fbbf24;
+  --color-moon: #22d3ee;
+  --color-void: #020617;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-void text-slate-200 antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-slate-900/40 border border-slate-800/50 backdrop-blur-xl rounded-3xl;
+  }
+  
+  .sun-glow {
+    box-shadow: 0 0 20px -5px rgba(251, 191, 36, 0.3);
+  }
+  
+  .moon-glow {
+    box-shadow: 0 0 20px -5px rgba(34, 211, 238, 0.3);
+  }
+
+  .pulse-moon {
+    animation: pulse-moon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-moon {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.05); }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full;
+  }
+
+  .border-beam-container {
+    @apply relative p-[1px];
+  }
+
+  .border-beam {
+    @apply absolute inset-[-1000%] animate-[spin_10s_linear_infinite];
+    background: conic-gradient(from 0deg, transparent 0 340deg, var(--color-sun) 360deg);
+  }
+
+  .border-beam-moon {
+    @apply absolute inset-[-1000%] animate-[spin_10s_linear_infinite];
+    background: conic-gradient(from 0deg, transparent 0 340deg, var(--color-moon) 360deg);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orb-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}

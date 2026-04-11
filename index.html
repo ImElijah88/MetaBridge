@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Ultimate fix for "Cannot set property fetch of #<Window> which has only a getter"
+      // This must run as early as possible to intercept platform or library assignments.
+      (function() {
+        const patch = (obj) => {
+          if (!obj) return;
+          try {
+            const desc = Object.getOwnPropertyDescriptor(obj, 'fetch');
+            if (desc && !desc.configurable) return;
+            
+            let currentFetch = obj.fetch;
+            Object.defineProperty(obj, 'fetch', {
+              get: function() { return currentFetch; },
+              set: function(v) { currentFetch = v; },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (e) {}
+        };
+        patch(window);
+        patch(Window.prototype);
+        if (typeof globalThis !== 'undefined') patch(globalThis);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meta Wearables Android Wrapper</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
